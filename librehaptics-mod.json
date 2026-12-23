@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 3,
+  "id": "pc-IAmYourBeast",
+  "name": "I Am Your Beast VR",
+  "version": "0.1.0-beta",
+  "author": "Kiessar",
+  "description": "Clean-room LibreHaptics haptics for I Am Your Beast VR (Steam appid 3844740, Unity IL2CPP). EventForge-generated BepInEx plugin speaking the LH Native ABI (64-byte packets, UDP 127.0.0.1:19800 + SHM). 8 hooks, 8 LHFX rules, 8 effect tags: Gun fire, Melee hit landed, Kill confirmed, Damage taken, Player death / level fail, Weapon equipped, Grab ammo, Air strike / explosion",
+  "protocols": [
+    "LH Native"
+  ],
+  "categories": [
+    "pcvr"
+  ],
+  "targets": {
+    "pcvr": {
+      "steamAppId": 3844740,
+      "steamFolderName": "I Am Your Beast VR",
+      "executableNames": [
+        "I Am Your Beast VR.exe"
+      ],
+      "protonSupport": "proton",
+      "installPathHints": [
+        "steamapps/common/I Am Your Beast VR"
+      ],
+      "releaseUrl": "https://github.com/Kiessar/librehaptics-mod-IAmYourBeast/releases",
+      "modLoader": "bepinex",
+      "note": "EventForge BepInEx 6 (IL2CPP) plugin speaking the LH Native ABI (64-byte packets, UDP 127.0.0.1:19800 + Windows SHM ring; SendSetActiveGame at startup; FNV-1a effect_hash per effect tag so .lhfxpack overrides work). 8 hooks, 8 LHFX rules. Requires BepInEx 6.0.0-be.788 in the game folder with BepInEx/interop generated (offline interop build); the zip carries only IAmYourBeastEventTap.dll, dropped into BepInEx/plugins. Transport.Host/Port/UseSharedMemory/ActiveGame and the mapping path live in BepInEx/config/dev.chris.eventforge.iamyourbeast.cfg.",
+      "detection": {
+        "matchMode": "all",
+        "versionSource": "auto",
+        "rules": [
+          {
+            "type": "file",
+            "path": "BepInEx/plugins",
+            "fileName": "IAmYourBeastEventTap.dll"
+          }
+        ]
+      },
+      "install": {
+        "steps": [
+          {
+            "kind": "mod_zip",
+            "fileName": "IAmYourBeastEventTap-0.1.0-beta.zip",
+            "assetPattern": "IAmYourBeastEventTap-*.zip",
+            "targetPath": "BepInEx/plugins",
+            "writeVersionMarker": false,
+            "downloadUrl": "https://github.com/Kiessar/librehaptics-mod-IAmYourBeast/releases/download/v0.1.0-beta/IAmYourBeastEventTap-0.1.0-beta.zip",
+            "sha256": "1805765e202f6d1e8a6091f44638174f5d751ccd013bb93de20081ae1363e37c",
+            "version": "0.1.0-beta"
+          }
+        ]
+      },
+      "uninstall": {
+        "uninstallApk": false,
+        "removeLocalPack": true,
+        "deleteTrackedFiles": true,
+        "deleteFiles": [
+          {
+            "path": "BepInEx/plugins",
+            "fileName": "IAmYourBeastEventTap.dll"
+          }
+        ],
+        "deleteFolders": [
+          "BepInEx/config/EventForge/IAmYourBeastEventTap"
+        ]
+      }
+    }
+  }
+}

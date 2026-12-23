@@ -1,0 +1,96 @@
+{
+ "out_dir": ".",
+ "name": "IAmYourBeastEventTap",
+ "guid": "dev.chris.eventforge.iamyourbeast",
+ "variant": "LhNative",
+ "game": "i_am_your_beast",
+ "unity": "il2cpp",
+ "active_game": "pc-IAmYourBeast",
+ "managed_dir": "",
+ "events": [
+  {
+   "index": 0,
+   "id": "HUDDamageIndicator.IncreaseDamage",
+   "category": "damage",
+   "score": 0.92,
+   "tier": ""
+  },
+  {
+   "index": 1,
+   "id": "AirStrikePlant.Detonate",
+   "category": "impact",
+   "score": 0.75,
+   "tier": ""
+  },
+  {
+   "index": 2,
+   "id": "BNG.Revolver.OnShoot",
+   "category": "combat",
+   "score": 0.73,
+   "tier": ""
+  },
+  {
+   "index": 3,
+   "id": "PlayerMeleeArmed.OnMeleeHitVR",
+   "category": "combat",
+   "score": 0.73,
+   "tier": ""
+  },
+  {
+   "index": 4,
+   "id": "PlayerWeaponArmed.FinishEquip",
+   "category": "item",
+   "score": 0.73,
+   "tier": ""
+  },
+  {
+   "index": 5,
+   "id": "PlayerWeaponArmed.IncreaseKillsWithWeapon",
+   "category": "combat",
+   "score": 0.73,
+   "tier": ""
+  },
+  {
+   "index": 6,
+   "id": "BNG.AmmoDispenser.GrabAmmo",
+   "category": "combat",
+   "score": 0.66,
+   "tier": ""
+  },
+  {
+   "index": 7,
+   "id": "UILevelFailed.RestartLevel",
+   "category": "progression",
+   "score": 0.62,
+   "tier": ""
+  }
+ ],
+ "player": {
+  "type": "PlayerHealthManager",
+  "namespace": "",
+  "full_name": "PlayerHealthManager",
+  "assembly": "Assembly-CSharp.dll",
+  "score": 0.82,
+  "hp_fields": [
+   "health"
+  ],
+  "damage_methods": [
+   "Damage",
+   "DamageFromPosition"
+  ]
+ },
+ "runtime_files": [
+  "Evt.cs",
+  "Expr.cs",
+  "JsonShim.cs",
+  "LhClient.cs",
+  "Mapping.cs",
+  "NativeMapping.cs",
+  "NativeSink.cs",
+  "Protocol.cs",
+  "Runtime.cs",
+  "Sink.cs"
+ ],
+ "build": "dotnet build IAmYourBeastEventTap.csproj -c Release -p:Variant=LhNative",
+ "dll": "dist/LhNative/IAmYourBeastEventTap.dll"
+}
